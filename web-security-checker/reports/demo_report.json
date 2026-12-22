@@ -1,0 +1,89 @@
+{
+  "target": "http://127.0.0.1:40983",
+  "scanned_at": "2026-12-21T17:15:53+00:00",
+  "http_status": 200,
+  "score": 54,
+  "grade": "D",
+  "findings": [
+    {
+      "id": "https",
+      "title": "HTTPS",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "detail": "Target is served over plain HTTP.",
+      "fix": "Serve the site over HTTPS."
+    },
+    {
+      "id": "csp",
+      "title": "Content-Security-Policy",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "detail": "No CSP header: weaker protection against XSS and data injection.",
+      "fix": "Define a CSP, starting with: default-src 'self'"
+    },
+    {
+      "id": "clickjacking",
+      "title": "Clickjacking protection",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "detail": "Page can be embedded in a third-party frame.",
+      "fix": "Add X-Frame-Options: DENY or CSP frame-ancestors 'none'."
+    },
+    {
+      "id": "nosniff",
+      "title": "X-Content-Type-Options",
+      "status": "FAIL",
+      "severity": "LOW",
+      "detail": "MIME sniffing is not disabled.",
+      "fix": "Add: X-Content-Type-Options: nosniff"
+    },
+    {
+      "id": "referrer",
+      "title": "Referrer-Policy",
+      "status": "WARN",
+      "severity": "LOW",
+      "detail": "Header is missing.",
+      "fix": "Add: Referrer-Policy: strict-origin-when-cross-origin"
+    },
+    {
+      "id": "permissions",
+      "title": "Permissions-Policy",
+      "status": "WARN",
+      "severity": "LOW",
+      "detail": "Header is missing.",
+      "fix": "Add a Permissions-Policy restricting camera, mic, geolocation."
+    },
+    {
+      "id": "cookie:PHPSESSID",
+      "title": "Cookie 'PHPSESSID'",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "detail": "missing HttpOnly, missing SameSite.",
+      "fix": "Set Secure; HttpOnly; SameSite=Lax (or Strict) on session cookies."
+    },
+    {
+      "id": "server-banner",
+      "title": "Server version disclosure",
+      "status": "WARN",
+      "severity": "LOW",
+      "detail": "Server header reveals version: 'BaseHTTP/0.6 Python/3.12.3, Apache/2.4.41'.",
+      "fix": "Hide the version (e.g. server_tokens off / ServerTokens Prod)."
+    },
+    {
+      "id": "x-powered-by",
+      "title": "X-Powered-By disclosure",
+      "status": "WARN",
+      "severity": "LOW",
+      "detail": "Technology disclosed: 'PHP/7.4.3'.",
+      "fix": "Remove the X-Powered-By header."
+    },
+    {
+      "id": "security-txt",
+      "title": "security.txt",
+      "status": "PASS",
+      "severity": "LOW",
+      "detail": "Vulnerability disclosure contact published.",
+      "fix": ""
+    }
+  ]
+}
