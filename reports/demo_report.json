@@ -1,0 +1,57 @@
+{
+  "target": "http://lab-server.local (serveur de test local, volontairement vuln\u00e9rable)",
+  "scanned_at": "2026-12-22T16:08:28+00:00",
+  "requests_made": 14,
+  "complete": true,
+  "aborted_reason": null,
+  "findings": [
+    {
+      "id": "exposed:/.git/HEAD",
+      "title": "Exposed Git repository",
+      "severity": "HIGH",
+      "detail": "/.git/HEAD is publicly readable.",
+      "evidence": "HTTP 200 and content matches the expected file signature (content not stored).",
+      "fix": "Block access to /.git and remove it from the web root."
+    },
+    {
+      "id": "exposed:/.env",
+      "title": "Exposed .env file",
+      "severity": "HIGH",
+      "detail": "/.env is publicly readable.",
+      "evidence": "HTTP 200 and content matches the expected file signature (content not stored).",
+      "fix": "Move secrets out of the web root and rotate every exposed credential."
+    },
+    {
+      "id": "listing:/",
+      "title": "Directory listing enabled",
+      "severity": "MEDIUM",
+      "detail": "/ lists its files.",
+      "evidence": "Auto-index page detected.",
+      "fix": "Disable autoindex / Options -Indexes."
+    },
+    {
+      "id": "cors",
+      "title": "CORS reflects any origin with credentials",
+      "severity": "HIGH",
+      "detail": "Any website can read authenticated responses.",
+      "evidence": "ACAO echoed a random origin and ACAC=true.",
+      "fix": "Use an explicit allow-list of origins; never reflect Origin with credentials."
+    },
+    {
+      "id": "methods",
+      "title": "Risky HTTP methods advertised",
+      "severity": "MEDIUM",
+      "detail": "Server advertises: PUT, TRACE.",
+      "evidence": "Allow: GET, PUT, TRACE",
+      "fix": "Disable TRACE/PUT/DELETE unless required."
+    },
+    {
+      "id": "error-leak",
+      "title": "Verbose error page leaks internals",
+      "severity": "MEDIUM",
+      "detail": "A 404 request returns a stack trace or framework debug page.",
+      "evidence": "HTTP 404; debug signature matched (content not stored).",
+      "fix": "Disable debug mode and serve generic error pages."
+    }
+  ]
+}
